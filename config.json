@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "_comment": "pdf2skills v7.1 unified config. Environment variables take precedence over these values.",
+  "api": {
+    "deepseek": {
+      "api_key": "sk-67c6981857744cc59d885aceb2a1bb5a",
+      "base_url": "https://api.deepseek.com",
+      "model": "deepseek-v4-pro"
+    },
+    "mineru": {
+      "token": "eyJ0eXBlIjoiSldUIiwiYWxnIjoiSFM1MTIifQ.eyJqdGkiOiIyNDUwOTYwOSIsInJvbCI6IlJPTEVfUkVHSVNURVIiLCJpc3MiOiJPcGVuWExhYiIsImlhdCI6MTc3Nzk3MzM2MiwiY2xpZW50SWQiOiJsa3pkeDU3bnZ5MjJqa3BxOXgydyIsInBob25lIjoiIiwib3BlbklkIjpudWxsLCJ1dWlkIjoiMzc4MGEyZjgtZGE0My00YWIxLTliYzgtM2Q5MGNlNzIyOTJiIiwiZW1haWwiOiJjamo4MUB2aXAuMTYzLmNvbSIsImV4cCI6MTc4NTc0OTM2Mn0.T5du4EfDxa8Cf59ZMP0ZJpBqJeoOUSxcmZugQV8-RX_gX0ast8drS8y0hfVqkHSCt73B0A7JcrSERVoBjErwdg",
+      "base_url": "https://mineru.net/api/v4/extract/task"
+    },
+    "openai_compatible": {
+      "max_tokens": 4096,
+      "temperature": 0.1,
+      "rate_limit_delay": 0.3,
+      "max_retries": 3,
+      "parallel_workers": 4,
+      "max_concurrent_api_calls": 2
+    }
+  },
+  "llm": {
+    "provider": "deepseek",
+    "auto_fallback": true,
+    "task_model": {
+      "translation": "deepseek-v4-flash",
+      "density": "deepseek-v4-flash",
+      "glossary": "deepseek-v4-flash",
+      "fusion": "deepseek-v4-flash",
+      "skill_desc": "deepseek-v4-flash",
+      "skill_group": "deepseek-v4-flash",
+      "review": "deepseek-v4-flash",
+      "sku_extract": "deepseek-v4-pro",
+      "summary": "deepseek-v4-pro",
+      "default": "deepseek-v4-pro"
+    },
+    "providers": {
+      "qwen": {
+        "api_key": "sk-Juancjj123456",
+        "base_url": "http://192.168.1.21:8082/v1",
+        "model": "qwen3.5-35b-mxfp4-moe",
+        "max_concurrent_api_calls": 1,
+        "is_thinking_model": true,
+        "max_tokens": 4096,
+        "temperature": 0.1,
+        "max_retries": 3
+      },
+      "deepseek": {
+        "api_key": "sk-67c6981857744cc59d885aceb2a1bb5a",
+        "base_url": "https://api.deepseek.com",
+        "model": "deepseek-v4-pro",
+        "max_concurrent_api_calls": 2,
+        "is_thinking_model": false,
+        "max_tokens": 4096,
+        "temperature": 0.1,
+        "max_retries": 3
+      }
+    }
+  },
+  "pipeline": {
+    "batch_pages": 100,
+    "tmp_dir": "",
+    "max_chunk_chars": 25000,
+    "quality_threshold": 0.5,
+    "density_top_fraction": 0.8,
+    "density_adaptive": true,
+    "density_min_chunks": 5,
+    "density_skip_below": 20,
+    "calibration_samples": 20,
+    "bucket_threshold": 0.5,
+    "flush_interval_serial": 10,
+    "flush_interval_parallel": 5,
+    "auto_fix_threshold": 7.0,
+    "review_toc_snippet_chars": 2000,
+    "review_sku_summary_chars": 3000,
+    "output_language": "Chinese",
+    "max_skill_lines": 500,
+    "max_skus_per_batch": 15,
+    "sku_target": {
+      "small": [
+        15,
+        25
+      ],
+      "medium": [
+        30,
+        60
+      ],
+      "large": [
+        50,
+        90
+      ],
+      "xlarge": [
+        80,
+        140
+      ]
+    }
+  },
+  "paths": {
+    "pdf_source_dir": "E:/AI/Test/Test_PDF2Skills/pdf",
+    "skills_output_dir": "E:/AI/Test/Test_PDF2Skills/skills_output",
+    "mineru_env_override": "",
+    "output_base": ""
+  },
+  "quality": {
+    "weights": {
+      "completeness": 0.18,
+      "formula_density": 0.22,
+      "structure": 0.12,
+      "actionable": 0.15,
+      "tag_richness": 0.08,
+      "variable_quality": 0.15,
+      "constraint_quality": 0.1
+    }
+  },
+  "density": {
+    "initial_weights": {
+      "w_logic": 0.333,
+      "w_entity": 0.333,
+      "w_struct": 0.333
+    },
+    "spacy_model": "en_core_web_sm",
+    "chinese_threshold": 0.3,
+    "complexity_bonus_divisor": 50,
+    "complexity_bonus_max": 20,
+    "entity_multiplier": 500,
+    "structural_weights": {
+      "bullet": 1.0,
+      "numbered": 1.0,
+      "chinese_list": 1.0,
+      "table_row": 0.5,
+      "code_block": 3.0,
+      "inline_code": 0.3,
+      "header": 2.0
+    },
+    "preview_chars": 200,
+    "min_calibration_samples": 3
+  },
+  "prompt_limits": {
+    "prev_chunk_context_count": 2,
+    "chunk_content_max_chars": 8000,
+    "calibration_sample_chars": 1500,
+    "calibration_prompt_max_chars": 6000,
+    "tag_normalization_max_skus": 50,
+    "tag_normalization_prompt_chars": 5000,
+    "skill_list_max_chars": 6000,
+    "target_skill_groups": [
+      4,
+      12
+    ]
+  },
+  "timeouts": {
+    "llm_backoff_base": 2,
+    "density_cli": 120,
+    "similarity_cli": 60
+  },
+  "chunking": {
+    "min_heading_length": 3,
+    "skip_digit_headings": true,
+    "heading_threshold": 3,
+    "para_min_chars": 80,
+    "lv2_split_threshold": 2000,
+    "heading_chunk_min_chars": 100,
+    "split_search_range": 100,
+    "sub_chunk_min_chars": 80,
+    "token_estimation_factor": 2
+  },
+  "extraction": {
+    "min_execution_body_chars": 30,
+    "max_context_items": 5,
+    "max_variables": 10,
+    "max_tags": 8,
+    "enable_cache": true,
+    "parallel_threshold": 5
+  }
+}
